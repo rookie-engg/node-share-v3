@@ -1,0 +1,68 @@
+{
+  "name": "main",
+  "productName": "Node Share v3",
+  "homepage": "https://github.com/rookie-engg/node-share-v2",
+  "version": "3.0.0",
+  "description": "Premium Electron cross-platform Wi-Fi file sharing application",
+  "main": "src/main.mjs",
+  "scripts": {
+    "dev": "npx --yes electronmon ."
+  },
+  "devDependencies": {
+    "electron": "33.0.1"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Vishal Suryawanshi",
+    "email": "102354559+rookie-engg@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "archiver": "7.0.1",
+    "cors": "^2.8.5",
+    "electron-settings": "^4.0.4",
+    "electron-squirrel-startup": "^1.0.1",
+    "express": "4.21.1",
+    "multer": "^1.4.5-lts.1",
+    "portfinder": "1.0.32",
+    "qrcode": "1.5.4",
+    "socket.io": "4.8.0"
+  },
+  "electronmon": {
+    "patterns": [
+      "!uploads/*",
+      "!../server/static/*",
+      "../server/"
+    ]
+  },
+  "build": {
+    "appId": "com.nodeshare.app",
+    "productName": "NodeShareV3",
+    "directories": {
+      "output": "../../release"
+    },
+    "files": [
+      "src/**/*",
+      "../server/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}

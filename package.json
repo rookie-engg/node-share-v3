@@ -1,0 +1,17 @@
+{
+    "private": "true",
+    "scripts": {
+        "start": "electron packages/main/src/main.mjs",
+        "dev": "node dev.mjs",
+        "build-ui": "node build-ui.mjs",
+        "build-app": "node build-app.mjs"
+    },
+    "workspaces": [
+        "packages/*"
+    ],
+    "devDependencies": {
+        "concurrently": "9.0.1",
+        "cross-env": "7.0.3",
+        "electron-builder": "^26.15.3"
+    }
+}
